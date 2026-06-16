@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="card shadow" style="max-width: 400px; margin: 0 auto;">
+        <div class="card-body">
+            <h4>👋 Logout realizado com sucesso!</h4>
+            <p>Você saiu do sistema.</p>
+            <a href="{% url 'login' %}" class="btn btn-primary">Fazer login novamente</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

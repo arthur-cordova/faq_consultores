@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8 text-center">
+            <h2 class="mb-3 text-secondary">Como podemos te ajudar hoje?</h2>
+            <form method="GET" action="{% url 'index' %}" class="d-flex shadow-sm rounded">
+                <input type="text" name="busca" class="form-control form-control-lg rounded-start"
+                    placeholder="Digite sua dúvida (ex: nota fiscal, senha...)"
+                    value="{{ request.GET.busca|default:'' }}">
+                <button type="submit" class="btn btn-primary btn-lg rounded-end">Pesquisar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
+        {% for tutorial in tutoriais %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="capa-video-placeholder rounded-top">
+                    <div class="botao-play-falso"></div>
+                </div>
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-dark fw-bold">{{ tutorial.titulo }}</h5>
+                    <p class="card-text text-muted flex-grow-1">{{ tutorial.descricao|truncatewords:15 }}</p>
+
+                    <a href="{% url 'detalhe' tutorial.id %}" class="btn btn-outline-primary w-100 mt-2">
+                        Assistir Tutorial
+                    </a>
+                </div>
+
+                <div class="card-footer bg-white border-0 text-muted small">
+                    <span>Publicado em {{ tutorial.data_upload|date:"d/m/Y" }}</span>
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center my-5">
+            <div class="alert alert-warning py-4 shadow-sm" role="alert">
+                Nenhum tutorial encontrado para a sua busca ou cadastrado no sistema.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .capa-video-placeholder {
+        aspect-ratio: 16 / 9;
+        background: linear-gradient(135deg, #1e293b, #0f172a);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .botao-play-falso {
+        width: 60px;
+        height: 60px;
+        background-color: #0d6efd;
+        border-radius: 50%;
+        position: relative;
+        box-shadow: 0 4px 10px rgba(13, 110, 253, 0.4);
+        transition: transform 0.2s;
+    }
+
+    .card:hover .botao-play-falso {
+        transform: scale(1.1);
+        background-color: #0b5ed7;
+    }
+
+    .botao-play-falso::after {
+        content: "";
+        position: absolute;
+        top: 18px;
+        left: 24px;
+        border-style: solid;
+        border-width: 12px 0 12px 18px;
+        border-color: transparent transparent transparent #ffffff;
+    }
+</style>
+
+{% endblock %}
